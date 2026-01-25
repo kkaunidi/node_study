@@ -1,0 +1,27 @@
+{
+"orderId": "1027",
+"billingPhone": " +79991234567 ",
+"availablePaymentMethods": ["SPLIT", "CARD"],
+"metadata":"{\"email\":\" dev@rocketr.ru \"}",
+"cart":{
+ 
+"items": [
+{
+"productId": "1",
+"quantity":{
+"count": 2.00
+},
+"title": "Услуга",
+"total": 100.00
+}
+],
+"total":{
+"amount": 100.00
+}
+},
+"currencyCode": "RUB",
+"redirectUrls": {
+"onSuccess": "https:/ example.com/ ",
+"onError": "https:/ example.com/ "
+}
+}
