@@ -52,7 +52,9 @@ def scrape_kittboats():
 
         # Step 3: Visit each link and get Name/Price
         results = []
-        today = datetime.date.today().strftime("%Y-%m-%d")
+        now = datetime.datetime.now()
+        date_str = now.strftime("%Y-%m-%d")
+        filename_date = now.strftime("%d,%m") # Format requested: 23,02
         
         for i, link in enumerate(links):
             print(f"[{i+1}/{len(links)}] Scraping: {link}")
@@ -68,7 +70,7 @@ def scrape_kittboats():
                 price = price_el.text.strip()
                 
                 results.append({
-                    "Date": today,
+                    "Date": date_str,
                     "Name": name,
                     "Price": price,
                     "Link": link
@@ -76,10 +78,10 @@ def scrape_kittboats():
             except Exception as e:
                 print(f"Failed to scrape {link}: {e}")
 
-        # Step 4: Save to Excel
+        # Step 4: Save to Excel with date in filename
         if results:
             df = pd.DataFrame(results)
-            output_file = "price.kittboats.xlsx" # .xlsx is standard for pandas/openpyxl
+            output_file = f"price.kittboats{filename_date}.xlsx"
             df.to_excel(output_file, index=False)
             print(f"Data saved to {output_file}")
 
